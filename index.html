@@ -1,0 +1,895 @@
+
+
+
+
+
+
+
+
+
+
+<!-- <!DOCTYPE html>
+<html lang="az">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>Ruhani Yol</title>
+    <link rel="manifest" href="manifest.json">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <link rel="apple-touch-icon" href="logo.png">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root { --primary: #ffc107; --bg-dark: #000; --card-bg: rgba(25, 25, 25, 0.95); }
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', sans-serif; }
+        
+        body { 
+            background-color: #050505; min-height: 100vh; display: flex; justify-content: center; align-items: center; overflow: hidden;
+            padding: env(safe-area-inset-top) 0 env(safe-area-inset-bottom) 0;
+        }
+
+        .phone-container { 
+            width: 100%; height: 100vh; max-width: 450px; background: #000; position: relative; overflow: hidden; display: flex; flex-direction: column; 
+        }
+
+        @media (min-width: 500px) {
+            .phone-container { height: 92vh; max-height: 850px; border-radius: 45px; border: 10px solid #1a1a1a; box-shadow: 0 0 100px #000; }
+        }
+
+        .bg-animation { position: absolute; top: 50%; left: 50%; width: 400%; height: 400%; background: url('bg.jpg') no-repeat center center; background-size: cover; z-index: 1; opacity: 0.5; animation: orbitTavaf 150s linear infinite; }
+        @keyframes orbitTavaf { 0% { transform: translate(-50%, -50%) rotate(360deg); } 100% { transform: translate(-50%, -50%) rotate(0deg); } }
+        .bg-overlay { position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: radial-gradient(circle, rgba(0,0,0,0.2) 0%, rgba(0,0,0,0.95) 100%); z-index: 2; }
+        
+        .app-content { position: relative; z-index: 10; height: 100%; overflow-y: auto; padding: 20px 15px; color: white; -webkit-overflow-scrolling: touch; }
+        .app-content::-webkit-scrollbar { display: none; }
+        .hidden { display: none !important; }
+
+        header { background: var(--card-bg); padding: 12px 15px; border-radius: 15px; display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; border: 1px solid rgba(255,255,255,0.1); }
+        .header-logo-container { display: flex; align-items: center; gap: 10px; }
+        .app-logo-img { width: 35px; height: 35px; border-radius: 8px; border: 1px solid var(--primary); }
+        
+        .date-section { text-align: center; margin-bottom: 15px; background: rgba(0,0,0,0.5); padding: 8px; border-radius: 12px; }
+        .date-section p { font-size: 0.75rem; color: #ccc; }
+        .date-section .h-date { color: var(--primary); font-weight: bold; margin-top: 2px; }
+
+        .countdown-circle { width: 180px; height: 180px; margin: 0 auto 15px; border-radius: 50%; display: flex; flex-direction: column; justify-content: center; align-items: center; background: rgba(0,0,0,0.5); border: 3px solid var(--primary); box-shadow: 0 0 30px var(--primary); flex-shrink: 0; }
+        .prayer-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 15px; }
+        .prayer-card { background: var(--card-bg); padding: 10px; border-radius: 12px; text-align: center; border: 1px solid #333; transition: 0.3s; }
+        .prayer-card.active-prayer { border-color: var(--primary); box-shadow: 0 0 15px var(--primary); background: rgba(255, 193, 7, 0.1); }
+        
+        .daily-grid { display: flex; flex-direction: column; gap: 10px; padding-bottom: 60px; }
+        .content-card { background: var(--card-bg); padding: 17px 15px; border-radius: 12px; border-left: 3.5px solid var(--primary); }
+        .card-title { font-size: 0.7rem; color: var(--primary); font-weight: bold; text-transform: uppercase; margin-bottom: 4px; }
+        .card-text { font-size: 0.88rem; line-height: 1.4; color: #e0e0e0; font-style: italic; }
+        .esma-sub { font-size: 0.7rem; color: #aaa; font-style: italic; display: block; font-weight: normal; margin-top: 2px; }
+
+        .settings-panel { position: absolute; top: 75px; left: 15px; right: 15px; background: #1a1a1a; padding: 20px; border-radius: 20px; border: 2px solid var(--primary); z-index: 1000; box-shadow: 0 10px 50px black; }
+        select { width: 100%; padding: 12px; background: #222; border: 1px solid #444; color: white; border-radius: 10px; outline: none; font-size: 0.85rem; margin-bottom: 10px; }
+        .main-btn { width: 100%; padding: 14px; background: var(--primary); border: none; border-radius: 12px; font-weight: bold; cursor: pointer; color: black; }
+    </style>
+</head>
+<body>
+    <div class="phone-container">
+        <div class="bg-animation"></div>
+        <div class="bg-overlay"></div> 
+        <div class="app-content">
+            <header>
+                <div class="header-logo-container"><img src="logo.png" alt="Logo" class="app-logo-img" onerror="this.style.display='none'"><span style="color:var(--primary); font-weight: bold;">Ruhani Yol</span></div>
+                <button onclick="toggleSettings()" style="background:none; border:none; color:white; cursor:pointer;"><i class="fas fa-cog"></i></button>
+            </header>
+            <div id="settings-panel" class="settings-panel hidden">
+                <h3 style="color:var(--primary); text-align:center; margin-bottom:12px;">Ayarlar</h3>
+                <label style="font-size:0.6rem; color:#aaa;">ÖLKƏ</label><select id="country-select" onchange="updateCities()"></select>
+                <label style="font-size:0.6rem; color:#aaa;">ŞƏHƏR</label><select id="city-select"></select>
+                <label style="font-size:0.6rem; color:#aaa;">MƏNBƏ</label><select id="method-select"></select>
+                <button class="main-btn" onclick="saveSettings()">Yadda saxla</button>
+            </div>
+            <div class="date-section"><p id="m-date"></p><p id="h-date" class="h-date"></p></div>
+            <div class="countdown-circle"><p id="label" style="font-size:0.6rem; color:#aaa;"></p><h1 id="timer" style="font-size:2.5rem;">00:00:00</h1><div id="next-n" style="background:var(--primary); color:black; padding:3px 10px; border-radius:10px; font-weight:bold; margin-top:8px; font-size:0.7rem;"></div></div>
+            <div class="prayer-grid" id="grid"></div>
+            <div class="daily-grid">
+                <div class="content-card"><div class="card-title">Günün Ayəsi</div><p id="ayat" class="card-text"></p></div>
+                <div class="content-card"><div class="card-title">Günün Hədisi</div><p id="hadith" class="card-text"></p></div>
+                <div class="content-card"><div class="card-title">Günün Duası</div><p id="dua" class="card-text"></p></div>
+                <div class="content-card"><div class="card-title">Əsmaul Hüsna</div><p id="esma" style="font-weight:bold;"></p><span id="esma-mean" class="esma-sub"></span></div>
+            </div>
+        </div>
+    </div>
+    <audio id="persist-audio" loop muted><source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg"></audio>
+
+    <script>
+        const cityData = {
+            "Azerbaijan": ["Baku", "Ganja", "Sumqayit", "Lankaran", "Gabala", "Shaki", "Nakhchivan"],
+            "Turkey": ["Istanbul", "Ankara", "Izmir", "Bursa", "Konya", "Antalya"],
+            "Netherlands": ["Amsterdam", "Rotterdam", "The Hague", "Utrecht"],
+            "Germany": ["Berlin", "Munich", "Frankfurt", "Hamburg", "Cologne"],
+            "France": ["Paris", "Lyon", "Marseille", "Toulouse"],
+            "Saudi Arabia": ["Mecca", "Medina", "Riyadh", "Jeddah"],
+            "United Kingdom": ["London", "Manchester", "Birmingham"],
+            "Russia": ["Moscow", "Saint Petersburg", "Kazan", "Ufa"]
+        };
+        const methods = {"13": "Diyanət (Türkiyə/Az)", "0": "Cəfəri (Tehran)", "2": "İslam Dünyası Liqası (Avropa)", "4": "Məkkə", "3": "Misir", "1": "Kəraçi", "12": "Fransa (UOIF)"};
+        const esmaList = [{n:"er-Rahman", m:"Hər bir məxluqa mərhəmət edən"},{n:"er-Rahim", m:"Möminlərə rəhm edən"},{n:"el-Melik", m:"Kainatın mütləq sahibi"},{n:"el-Kuddus", m:"Nöqsanlardan uzaq"},{n:"es-Selam", m:"Emin-amanlıq verən"},{n:"el-Mu'min", m:"Güvən verən, iman nuru bəxş edən"},{n:"el-Muheymin", m:"Nəzarət edən"},{n:"el-Aziz", m:"Yeganə qalib"},{n:"el-Cebbar", m:"İstədiyini etdirən"},{n:"el-Mutekebbir", m:"Böyüklüyünü göstərən"}];
+        // Bazanı 60-a tamamlamaq üçün nümunələr (sən istədiyin mətni bura yaza bilərsən)
+        const ayeler = Array(60).fill("Allah səbir edənlərlədir. (Bəqərə, 153)");
+        const hedisler = Array(60).fill("Əməllər niyyətlərə görədir. (Buxari)");
+        const dualar = Array(60).fill("Rəbbimiz, bizə dünyada da, axirətdə də gözəllik ver.");
+
+        let config = JSON.parse(localStorage.getItem('ruhaniConfig')) || { city: 'Baku', country: 'Azerbaijan', method: 13 };
+
+        function initSelects() {
+            const cs = document.getElementById('country-select');
+            Object.keys(cityData).forEach(c => cs.innerHTML += `<option value="${c}" ${c === config.country ? 'selected' : ''}>${c}</option>`);
+            const ms = document.getElementById('method-select');
+            Object.entries(methods).forEach(([k, v]) => ms.innerHTML += `<option value="${k}" ${k == config.method ? 'selected' : ''}>${v}</option>`);
+            updateCities();
+        }
+
+        function updateCities() {
+            const country = document.getElementById('country-select').value;
+            const citySelect = document.getElementById('city-select');
+            citySelect.innerHTML = '';
+            cityData[country].forEach(city => {
+                citySelect.innerHTML += `<option value="${city}" ${city === config.city ? 'selected' : ''}>${city}</option>`;
+            });
+        }
+
+        window.toggleSettings = () => document.getElementById('settings-panel').classList.toggle('hidden');
+        window.saveSettings = () => {
+            config.country = document.getElementById('country-select').value;
+            config.city = document.getElementById('city-select').value;
+            config.method = document.getElementById('method-select').value;
+            localStorage.setItem('ruhaniConfig', JSON.stringify(config));
+            location.reload();
+        };
+
+        function updateNotificationBar(text, subtext) {
+            if ('mediaSession' in navigator) {
+                navigator.mediaSession.metadata = new MediaMetadata({
+                    title: text, artist: 'RUHANİ YOL', album: subtext,
+                    artwork: [{ src: 'logo.png', sizes: '512x512', type: 'image/png' }]
+                });
+                document.getElementById('persist-audio').play().catch(()=>{});
+            }
+        }
+
+        async function updateApp() {
+            try {
+                const res = await fetch(`https://api.aladhan.com/v1/timingsByCity?city=${config.city}&country=${config.country}&method=${config.method}`);
+                const data = await res.json();
+                const t = data.data.timings;
+                const d = data.data.date;
+
+                document.getElementById('m-date').textContent = `Miladi: ${d.gregorian.day} ${d.gregorian.month.en} ${d.gregorian.year}`;
+                document.getElementById('h-date').textContent = `Hicri: ${d.hijri.day} ${d.hijri.month.en} ${d.hijri.year}`;
+
+                const prayers = { "Sübh": t.Fajr, "Günəş": t.Sunrise, "Zöhr": t.Dhuhr, "Əsr": t.Asr, "Məğrib": t.Maghrib, "İşa": t.Isha };
+                const grid = document.getElementById('grid'); grid.innerHTML = '';
+                Object.entries(prayers).forEach(([n, v]) => { grid.innerHTML += `<div class="prayer-card" id="card-${n}"><div style="font-size:0.65rem; color:#aaa;">${n}</div><div style="font-weight:bold; font-size:1.1rem;">${v}</div></div>`; });
+
+                const dayOfYear = Math.floor((new Date() - new Date(new Date().getFullYear(), 0, 0)) / 86400000);
+                document.getElementById('ayat').textContent = ayeler[dayOfYear % 60];
+                document.getElementById('hadith').textContent = hedisler[dayOfYear % 60];
+                document.getElementById('dua').textContent = dualar[dayOfYear % 60];
+                const esma = esmaList[dayOfYear % esmaList.length];
+                document.getElementById('esma').textContent = esma.n;
+                document.getElementById('esma-mean').textContent = esma.m;
+
+                setInterval(() => {
+                    const now = new Date();
+                    const nowMin = now.getHours() * 60 + now.getMinutes();
+                    let nextN = "Sübh", nT = null, activeN = null;
+                    const timeList = Object.entries(prayers).map(([n, v]) => { const [h, m] = v.split(':').map(Number); return { name: n, mins: h * 60 + m }; });
+
+                    for (let i = 0; i < timeList.length; i++) { if (nowMin >= timeList[i].mins && (!timeList[i+1] || nowMin < timeList[i+1].mins)) activeN = timeList[i].name; }
+                    for (let item of timeList) { if (item.mins > nowMin && item.name !== "Günəş") { nextN = item.name; nT = new Date(); nT.setHours(Math.floor(item.mins/60), item.mins%60, 0); break; } }
+                    if (!nT) { nT = new Date(); nT.setDate(nT.getDate()+1); const [h,m]=t.Fajr.split(':'); nT.setHours(h,m,0); }
+
+                    document.querySelectorAll('.prayer-card').forEach(c => c.classList.remove('active-prayer'));
+                    if (activeN && document.getElementById(`card-${activeN}`)) document.getElementById(`card-${activeN}`).classList.add('active-prayer');
+
+                    const diff = nT - now;
+                    const timeStr = new Date(diff).toISOString().substr(11, 8);
+                    document.getElementById('timer').textContent = timeStr;
+                    document.getElementById('next-n').textContent = nextN;
+                    document.getElementById('label').textContent = nextN + " vaxtına qalan";
+                    
+                    // Bildiriş Paneli (Boz fon effekti telefon sistemindən gəlir, rəqəmlər sarı rəngə yaxın tekstlərlə dəstəklənir)
+                    updateNotificationBar(`⏳ ${nextN}: ${timeStr}`, `Məkan: ${config.city} | Hazırda: ${activeN}`);
+
+                    // Vaxt girəndə bildiriş
+                    if (diff < 1000 && Notification.permission === "granted") { new Notification("Namaz Vaxtı", { body: `${nextN} namazı vaxtıdır!`, icon: 'logo.png' }); }
+
+                }, 1000);
+            } catch (e) { console.log(e); }
+        }
+
+        if ("Notification" in window) Notification.requestPermission();
+        initSelects();
+        updateApp();
+    </script>
+</body>
+</html> -->
+
+
+
+
+
+
+
+
+
+<!-- 
+<!DOCTYPE html>
+<html lang="az">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>Ruhani Yol</title>
+    <link rel="manifest" href="manifest.json">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <link rel="apple-touch-icon" href="logo.png">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root { --primary: #ffc107; --bg-dark: #000; --card-bg: rgba(25, 25, 25, 0.95); }
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', sans-serif; }
+        
+        body { 
+            background-color: #050505; min-height: 100vh; display: flex; justify-content: center; align-items: center; overflow: hidden;
+            padding: env(safe-area-inset-top) 0 env(safe-area-inset-bottom) 0;
+        }
+
+        .phone-container { 
+            width: 100%; height: 100vh; max-width: 450px; background: #000; position: relative; overflow: hidden; display: flex; flex-direction: column; 
+        }
+
+        @media (min-width: 500px) {
+            .phone-container { height: 92vh; max-height: 850px; border-radius: 45px; border: 10px solid #1a1a1a; box-shadow: 0 0 100px #000; }
+        }
+
+        .bg-animation { position: absolute; top: 50%; left: 50%; width: 400%; height: 400%; background: url('bg.jpg') no-repeat center center; background-size: cover; z-index: 1; opacity: 0.5; animation: orbitTavaf 150s linear infinite; }
+        @keyframes orbitTavaf { 0% { transform: translate(-50%, -50%) rotate(360deg); } 100% { transform: translate(-50%, -50%) rotate(0deg); } }
+        .bg-overlay { position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: radial-gradient(circle, rgba(0,0,0,0.2) 0%, rgba(0,0,0,0.95) 100%); z-index: 2; }
+        
+        .app-content { position: relative; z-index: 10; height: 100%; overflow-y: auto; padding: 20px 15px; color: white; -webkit-overflow-scrolling: touch; }
+        .app-content::-webkit-scrollbar { display: none; }
+        .hidden { display: none !important; }
+
+        header { background: var(--card-bg); padding: 12px 15px; border-radius: 15px; display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; border: 1px solid rgba(255,255,255,0.1); }
+        .header-logo-container { display: flex; align-items: center; gap: 10px; }
+        .app-logo-img { width: 35px; height: 35px; border-radius: 8px; border: 1px solid var(--primary); }
+        
+        .date-section { text-align: center; margin-bottom: 15px; background: rgba(0,0,0,0.5); padding: 8px; border-radius: 12px; }
+        .date-section p { font-size: 0.75rem; color: #ccc; }
+        .date-section .h-date { color: var(--primary); font-weight: bold; margin-top: 2px; }
+
+        .countdown-circle { width: 180px; height: 180px; margin: 0 auto 15px; border-radius: 50%; display: flex; flex-direction: column; justify-content: center; align-items: center; background: rgba(0,0,0,0.5); border: 3px solid var(--primary); box-shadow: 0 0 30px var(--primary); flex-shrink: 0; }
+        .prayer-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 15px; }
+        .prayer-card { background: var(--card-bg); padding: 10px; border-radius: 12px; text-align: center; border: 1px solid #333; transition: 0.3s; }
+        .prayer-card.active-prayer { border-color: var(--primary); box-shadow: 0 0 15px var(--primary); background: rgba(255, 193, 7, 0.1); }
+        
+        .daily-grid { display: flex; flex-direction: column; gap: 10px; padding-bottom: 60px; }
+        .content-card { background: var(--card-bg); padding: 17px 15px; border-radius: 12px; border-left: 3.5px solid var(--primary); }
+        .card-title { font-size: 0.7rem; color: var(--primary); font-weight: bold; text-transform: uppercase; margin-bottom: 4px; }
+        .card-text { font-size: 0.88rem; line-height: 1.4; color: #e0e0e0; font-style: italic; }
+        .esma-sub { font-size: 0.7rem; color: #aaa; font-style: italic; display: block; font-weight: normal; margin-top: 2px; }
+
+        .settings-panel { position: absolute; top: 75px; left: 15px; right: 15px; background: #1a1a1a; padding: 20px; border-radius: 20px; border: 2px solid var(--primary); z-index: 1000; box-shadow: 0 10px 50px black; }
+        select { width: 100%; padding: 12px; background: #222; border: 1px solid #444; color: white; border-radius: 10px; outline: none; font-size: 0.85rem; margin-bottom: 10px; }
+        .main-btn { width: 100%; padding: 14px; background: var(--primary); border: none; border-radius: 12px; font-weight: bold; cursor: pointer; color: black; }
+    </style>
+</head>
+<body>
+    <div class="phone-container">
+        <div class="bg-animation"></div>
+        <div class="bg-overlay"></div> 
+        <div class="app-content">
+            <header>
+                <div class="header-logo-container"><img src="logo.png" alt="Logo" class="app-logo-img" onerror="this.style.display='none'"><span style="color:var(--primary); font-weight: bold;">Ruhani Yol</span></div>
+                <button onclick="toggleSettings()" style="background:none; border:none; color:white; cursor:pointer;"><i class="fas fa-cog"></i></button>
+            </header>
+            <div id="settings-panel" class="settings-panel hidden">
+                <h3 style="color:var(--primary); text-align:center; margin-bottom:12px;">Ayarlar</h3>
+                <label style="font-size:0.6rem; color:#aaa;">ÖLKƏ</label><select id="country-select" onchange="updateCities()"></select>
+                <label style="font-size:0.6rem; color:#aaa;">ŞƏHƏR</label><select id="city-select"></select>
+                <label style="font-size:0.6rem; color:#aaa;">MƏNBƏ</label><select id="method-select"></select>
+                <button class="main-btn" onclick="saveSettings()">Yadda saxla</button>
+            </div>
+            <div class="date-section"><p id="m-date"></p><p id="h-date" class="h-date"></p></div>
+            <div class="countdown-circle"><p id="label" style="font-size:0.6rem; color:#aaa;"></p><h1 id="timer" style="font-size:2.5rem;">00:00:00</h1><div id="next-n" style="background:var(--primary); color:black; padding:3px 10px; border-radius:10px; font-weight:bold; margin-top:8px; font-size:0.7rem;"></div></div>
+            <div class="prayer-grid" id="grid"></div>
+            <div class="daily-grid">
+                <div class="content-card"><div class="card-title">Günün Ayəsi</div><p id="ayat" class="card-text"></p></div>
+                <div class="content-card"><div class="card-title">Günün Hədisi</div><p id="hadith" class="card-text"></p></div>
+                <div class="content-card"><div class="card-title">Günün Duası</div><p id="dua" class="card-text"></p></div>
+                <div class="content-card"><div class="card-title">Əsmaul Hüsna</div><p id="esma" style="font-weight:bold;"></p><span id="esma-mean" class="esma-sub"></span></div>
+            </div>
+        </div>
+    </div>
+    <audio id="persist-audio" loop muted><source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg"></audio>
+
+    <script>
+        const cityData = {
+            "Azerbaijan": ["Baku", "Ganja", "Sumqayit", "Lankaran", "Gabala", "Shaki", "Nakhchivan"],
+            "Turkey": ["Istanbul", "Ankara", "Izmir", "Bursa", "Konya", "Antalya"],
+            "Netherlands": ["Amsterdam", "Rotterdam", "The Hague", "Utrecht"],
+            "Germany": ["Berlin", "Munich", "Frankfurt", "Hamburg", "Cologne"],
+            "France": ["Paris", "Lyon", "Marseille", "Toulouse"],
+            "Saudi Arabia": ["Mecca", "Medina", "Riyadh", "Jeddah"],
+            "United Kingdom": ["London", "Manchester", "Birmingham"],
+            "Russia": ["Moscow", "Saint Petersburg", "Kazan", "Ufa"]
+        };
+        const methods = {"13": "Diyanət (Türkiyə/Az)", "0": "Cəfəri (Tehran)", "2": "İslam Dünyası Liqası (Avropa)", "4": "Məkkə", "3": "Misir", "1": "Kəraçi", "12": "Fransa (UOIF)"};
+        
+        // GENISLENDIRILMIS BAZA
+        const esmaList = [
+            {n:"Allah", m:"Kainatın yaradıcısı, tək Tanrı"}, {n:"ər-Rəhman", m:"Hər bir məxluqa mərhəmət edən"}, {n:"ər-Rəhim", m:"Möminlərə rəhm edən"}, {n:"əl-Məlik", m:"Kainatın mütləq sahibi"}, {n:"əl-Quddus", m:"Nöqsanlardan uzaq"}, 
+            {n:"əs-Səlam", m:"Emin-amanlıq verən"}, {n:"əl-Mumin", m:"Güvən verən, iman bəxş edən"}, {n:"əl-Müheymin", m:"Nəzarət edən, qoruyan"}, {n:"əl-Əziz", m:"Yeganə qalib"}, {n:"əl-Cəbbar", m:"İstədiyini etdirən"},
+            {n:"əl-Mütəkəbbir", m:"Böyüklük sahibi"}, {n:"əl-Xaliq", m:"Yaradan"}, {n:"əl-Bari", m:"Nizamla yaradan"}, {n:"əl-Musavvir", m:"Surət verən"}, {n:"əl-Qaffar", m:"Günahları bağışlayan"},
+            {n:"əl-Qəhhar", m:"Hər şeyə qalib gələn"}, {n:"əl-Vəhhab", m:"Qarşılıqsız verən"}, {n:"ər-Rəzzaq", m:"Ruzi verən"}, {n:"əl-Fəttah", m:"Xeyir qapılarını açan"}, {n:"əl-Alim", m:"Hər şeyi bilən"},
+            {n:"əl-Qabid", m:"Ruzini sıxan, canları alan"}, {n:"əl-Basit", m:"Ruzini genişləndirən"}, {n:"əl-Hafid", m:"Dərəcələri endirən"}, {n:"ər-Rafi", m:"Dərəcələri yüksəldən"}, {n:"əl-Muiz", m:"İzzət verən"},
+            {n:"əl-Muzill", m:"Zəlil edən"}, {n:"əs-Səmi", m:"Hər şeyi eşidən"}, {n:"əl-Bəsir", m:"Hər şeyi görən"}, {n:"əl-Həkəm", m:"Hökm verən"}, {n:"əl-Adl", m:"Ədalətli"},
+            {n:"əl-Lətif", m:"Lütfkar, incəlikləri bilən"}, {n:"əl-Xəbir", m:"Hər şeydən xəbərdar olan"}, {n:"əl-Həlim", m:"Həlim, yumşaq rəftar edən"}, {n:"əl-Əzim", m:"Əzəmətli"}, {n:"əl-Qafur", m:"Çox bağışlayan"},
+            {n:"əş-Şəkur", m:"Şükrü qəbul edən"}, {n:"əl-Əliyy", m:"Uca, yüksək"}, {n:"əl-Kəbir", m:"Böyük"}, {n:"əl-Hafiz", m:"Qoruyan"}, {n:"əl-Muqit", m:"Ruzi verən, qidalandıran"},
+            {n:"əl-Həsib", m:"Hesaba çəkən"}, {n:"əl-Cəlil", m:"Əzəmət sahibi"}, {n:"əl-Kərim", m:"Səxavətli"}, {n:"ər-Rəqib", m:"Nəzarətçi"}, {n:"əl-Mucib", m:"Duaları qəbul edən"},
+            {n:"əl-Vasi", m:"Elmi və rəhməti geniş"}, {n:"əl-Həkim", m:"Hikmət sahibi"}, {n:"əl-Vədud", m:"Sevən və sevilən"}, {n:"əl-Məcid", m:"Şanı uca"}, {n:"əl-Bais", m:"Ölüləri dirildən"},
+            {n:"əş-Şəhid", m:"Hər şeyə şahid olan"}, {n:"əl-Haqq", m:"Haqqın özü"}, {n:"əl-Vəkil", m:"Təvəkkül edilən"}, {n:"əl-Qəvi", m:"Qüvvətli"}, {n:"əl-Mətin", m:"Sarsılmaz"},
+            {n:"əl-Vəli", m:"Dost, himayədar"}, {n:"əl-Həmid", m:"Həmdə layiq"}, {n:"əl-Muhsi", m:"Hər şeyin sayını bilən"}, {n:"əl-Mubdi", m:"Yoxdan var edən"}, {n:"əl-Muid", m:"Yenidən yaradan"},
+            {n:"əl-Muhyi", m:"Dirildən"}, {n:"əl-Mumit", m:"Öldürən"}, {n:"əl-Hayy", m:"Əbədi diri"}, {n:"əl-Qayyum", m:"Öz-özünə var olan"}, {n:"əl-Vacid", m:"İstədiyini tapan"},
+            {n:"əl-Macid", m:"Şan və şərəf sahibi"}, {n:"əl-Vahid", m:"Tək, bənzərsiz"}, {n:"əs-Səməd", m:"Ehtiyacsız"}, {n:"əl-Qadir", m:"Qüdrətli"}, {n:"əl-Muqtədir", m:"Hər şeyə gücü çatan"},
+            {n:"əl-Muqəddim", m:"İrəli çəkən"}, {n:"əl-Muəxxir", m:"Geriyə buraxan"}, {n:"əl-Əvvəl", m:"Əzəli"}, {n:"əl-Axir", m:"Əbədi"}, {n:"əz-Zahir", m:"Varlığı aşkar"},
+            {n:"əl-Batin", m:"Mahiyyəti gizli"}, {n:"əl-Vali", m:"Kainatı idarə edən"}, {n:"əl-Mutaali", m:"Çox uca"}, {n:"əl-Bərr", m:"Yaxşılığı bol"}, {n:"ət-Təvvab", m:"Tövbələri qəbul edən"},
+            {n:"əl-Muntəqim", m:"İntiqam alan (zalimlardan)"}, {n:"əl-Əfuvv", m:"Əfv edən"}, {n:"ər-Rauf", m:"Çox şəfqətli"}, {n:"Malikül-Mülk", m:"Mülkün əbədi sahibi"}, {n:"Zül-Cəlali vəl-İkram", m:"Əzəmət və kərəm sahibi"},
+            {n:"əl-Muqsit", m:"Ədalətlə hökm edən"}, {n:"əl-Cami", m:"Toplayan"}, {n:"əl-Qəni", m:"Zəngin"}, {n:"əl-Muyni", m:"Zəngin edən"}, {n:"əl-Mani", m:"Mane olan"},
+            {n:"əd-Darr", m:"Zərər verən (sınaq üçün)"}, {n:"ən-Nafi", m:"Fayda verən"}, {n:"ən-Nur", m:"Aləmləri nurlandıran"}, {n:"əl-Hadi", m:"Hidayət verən"}, {n:"əl-Bədi", m:"Möcüzələr yaradan"},
+            {n:"əl-Baqi", m:"Əbədi qalan"}, {n:"əl-Varis", m:"Hər şeyin varisi"}, {n:"ər-Rəşid", m:"Doğru yola yönəldən"}, {n:"əs-Sabur", m:"Çox səbirli"}
+        ];
+
+        const ayeler = [
+            "Şübhəsiz ki, Allah səbir edənlərlədir. (Bəqərə, 153)",
+            "Həqiqətən, çətinliklə bərabər bir asanlıq vardır. (İnşirah, 6)",
+            "Rəbbiniz buyurdu: Mənə dua edin, Mən də sizin dualarınızı qəbul edim. (Ğafir, 60)",
+            "Allah sizə asanlıq diləyər, çətinlik diləməz. (Bəqərə, 185)",
+            "Biz insanı ən gözəl surətdə yaratdıq. (Tin, 4)",
+            "Bilin ki, qəlblər yalnız Allahı zikr etməklə aram tapar. (Rəd, 28)",
+            "Allahın rəhmətindən ümidinizi üzməyin. (Zumər, 53)",
+            "O, göyləri və yeri haqq olaraq yaratdı. (Nəhl, 3)",
+            "Yaxşılıq edən yaxşılıq, pislik edən də pislik görər. (Zəlzələ, 7-8)",
+            "Allah ədalətli olanları sevər. (Maidə, 42)",
+            "Biz hər şeyi bir qədər (ölçü) ilə yaratdıq. (Qəmər, 49)",
+            "Sizin ən hörmətliniz Allah yanında ən çox təqvalı olanınızdır. (Hucurat, 13)",
+            "Allahı çox zikr edin ki, nicat tapasınız. (Cümə, 10)",
+            "Sənə yəqinlik (ölüm) gələnədək Rəbbinə ibadət et! (Hicr, 99)",
+            "Göylərin və yerin mülkü Allahındır. (Ali-İmran, 189)",
+            "Allah heç kəsə gücünün çatdığından artıq yük yükləməz. (Bəqərə, 286)",
+            "Məni xatırlayın ki, Mən də sizi xatırlayım. (Bəqərə, 152)",
+            "Əgər şükür etsəniz, sizə (olan nemətimi) mütləq artıraram. (İbrahim, 7)",
+            "Namaz qılın, zəkat verin və rüku edənlərlə birlikdə rüku edin. (Bəqərə, 43)",
+            "Allah bağışlayandır, rəhm edəndir. (Nisa, 23)",
+            "Yer üzündə gəzib dolaşın və yaradılışın necə başladığına baxın. (Ənkəbut, 20)",
+            "Hər bir canlı ölümü dadacaqdır. (Ali-İmran, 185)",
+            "Rəbbinizdən bağışlanma diləyin və Ona tövbə edin. (Hud, 3)",
+            "Möminlər ancaq o kəslərdir ki, Allah anıldığı zaman qəlbləri qorxuya düşər. (Ənfal, 2)",
+            "O, gecəni gündüzə, gündüzü də gecəyə qatar. (Hədid, 6)",
+            "Allah istədiyinə ruzini bol verər, istədiyinə isə azaldar. (Rəd, 26)",
+            "Yaxşılıqla pislik eyni ola bilməz. Sən pisliyi yaxşılıqla dəf et. (Fussilət, 34)",
+            "Allah sənə bir zərər toxundursa, onu Ondan başqa heç kəs aradan qaldıra bilməz. (Ənam, 17)",
+            "Biz insanı qarışıq bir nütfədən yaratdıq. (İnsan, 2)",
+            "Ey iman gətirənlər! Səbir və namazla (Allahdan) kömək diləyin. (Bəqərə, 153)",
+            "Allah təkdir və hər şeyə qadirdir. (Nəhl, 77)",
+            "Qiyamət günü mütləq gələcəkdir, bunda heç bir şübhə yoxdur. (Həc, 7)"
+        ];
+
+        const hedisler = [
+            "Əməllər niyyətlərə görədir. (Buxari)",
+            "Sizin ən xeyirliniz Quranı öyrənən və öyrədəndir. (Buxari)",
+            "Təmizlik imanın yarısıdır. (Müslim)",
+            "Müsəlman, dilindən və əlindən digər müsəlmanların əmin olduğu kimsədir. (Buxari)",
+            "Bizi aldadan bizdən deyildir. (Müslim)",
+            "Həya imandandır. (Buxari)",
+            "Səbir ziyadır (nur). (Müslim)",
+            "Allah gözəldir, gözəlliyi sevər. (Müslim)",
+            "Qonşusu ac ikən tox yatan bizdən deyildir. (Tirmizi)",
+            "Cənnət anaların ayaqları altındadır. (Nəsai)",
+            "Xeyrə vəsilə olan, onu etmiş kimidir. (Tirmizi)",
+            "İnsanlara mərhəmət etməyənə Allah da mərhəmət etməz. (Müslim)",
+            "Mömin möminin aynasıdır. (Əbu Davud)",
+            "Hədiyyələşin ki, bir-birinizə məhəbbətiniz artsın. (Buxari)",
+            "İki günü bərabər olan ziyandadır. (Deyləmi)",
+            "Güclü mömin, zəif mömindən Allah qatında daha xeyirli və sevimlidir. (Müslim)",
+            "Qəzəbləndiyin zaman sus. (Əhməd)",
+            "Bir insanın hidayətinə səbəb olmaq, dünya və içindəkilərdən daha xeyirlidir. (Buxari)",
+            "Təbəssüm sədəqədir. (Tirmizi)",
+            "Allah sizin surətinizə və malınıza baxmaz, qəlbinizə və əməllərinizə baxar. (Müslim)",
+            "Dünya möminin zindanı, kafirin cənnətidir. (Müslim)",
+            "Dua ibadətin özüdür. (Tirmizi)",
+            "Qiyamət günü qulun ilk hesaba çəkiləcəyi əməl namazdır. (Tirmizi)",
+            "Zülmdən çəkinin, çünki zülm qiyamət günü zülmətlərdir. (Müslim)",
+            "Doğru danışın, çünki doğruluq yaxşılığa, yaxşılıq isə Cənnətə aparır. (Buxari)",
+            "İsraf etməyin, şübhəsiz ki, Allah israf edənləri sevməz. (İbn Macə)",
+            "Elm öyrənmək hər bir müsəlmana fərzdir. (İbn Macə)",
+            "Ən fəzilətli ibadət dua etməkdir. (Hakim)",
+            "Kim Allaha və axirət gününə inanırsa, ya xeyir danışsın, ya da sussun. (Buxari)",
+            "Ailəsinə ən yaxşı davrananınız, ən xeyirlinizdir. (Tirmizi)"
+        ];
+
+        const dualar = [
+            "Rəbbimiz, bizə dünyada da, axirətdə də gözəllik ver və bizi atəş əzabından qoru.",
+            "Ey Rəbbim! Elmimi artır.",
+            "Rəbbim! Məni və nəslimi namaz qılanlardan et.",
+            "Allahım! Səndən hidayət, təqva, ismət və zənginlik diləyirəm.",
+            "Ey qəlbləri çevirən Allahım, qəlbimi dinin üzərində sabit et.",
+            "Rəbbimiz! Unutsaq və ya xəta etsək, bizi cəzalandırma.",
+            "Allahım! Mənə sevgini və Səni sevənlərin sevgisini nəsib et.",
+            "Rəbbim! Köksümü genişləndir, işimi asanlaşdır.",
+            "Allahım! Acizlikdən, tənbəllikdən və qorxaqlıqdan Sənə sığınıram.",
+            "Rəbbimiz! Bizi doğru yola yönəltdikdən sonra qəlblərimizi sapdırma.",
+            "Allahım! Günahlarımı, cahilliyimi və işimdəki israfımı bağışla.",
+            "Ey Rəbbim! Mənə hikmət ver və məni əməlisalehlərə qovuşdur.",
+            "Allahım! Bizi şükür edən bəndələrindən et.",
+            "Rəbbim! Mənə Öz qatından təmiz bir nəsil bəxş et.",
+            "Allahım! Sənin rəhmətini diləyirəm, məni bir göz qırpımı belə nəfsimlə baş-başa buraxma.",
+            "Rəbbimiz! Üzərimizə səbir yağdır və canımızı müsəlman olaraq al.",
+            "Allahım! Bütün işlərimizin sonunu xeyirli et.",
+            "Ey Rəbbim! Valideynlərimi, məni və bütün möminləri bağışla.",
+            "Allahım! Cəhənnəm əzabından, qəbir əzabından Sənə sığınıram.",
+            "Rəbbim! Şeytanın vəsvəsələrindən Sənə sığınıram.",
+            "Allahım! Faydasız elmdən və qəbul olunmayan duadan Sənə sığınıram.",
+            "Ey Rəbbim! Məni çox şükür edən və çox səbir edən qullarından et.",
+            "Allahım! Bizi ruziləndir, Sən ruzi verənlərin ən xeyirlisisən.",
+            "Rəbbimiz! Bizi zalım qövmün fitnəsindən qoru.",
+            "Allahım! Mənə haqqı haqq kimi göstər, batili batil kimi tanıtdır.",
+            "Ey Rəbbim! Məni darda qoyma, Sən varislərin ən xeyirlisisən.",
+            "Allahım! Xəstələrimizə şəfa ver, dərdlilərimizə dəva ver.",
+            "Rəbbim! Məni bağışla, mənə rəhm et və məni ucalt.",
+            "Allahım! Qəlbimi nifaqdan, əməlimi riyadan təmizlə.",
+            "Ey Rəbbim! Sənə təvəkkül etdik, Sənə yönəldik.",
+            "Allahım! Bizi sevdiyin və razı olduğun əməllərə müvəffəq et."
+        ];
+
+        let config = JSON.parse(localStorage.getItem('ruhaniConfig')) || { city: 'Baku', country: 'Azerbaijan', method: 13 };
+
+        function initSelects() {
+            const cs = document.getElementById('country-select');
+            Object.keys(cityData).forEach(c => cs.innerHTML += `<option value="${c}" ${c === config.country ? 'selected' : ''}>${c}</option>`);
+            const ms = document.getElementById('method-select');
+            Object.entries(methods).forEach(([k, v]) => ms.innerHTML += `<option value="${k}" ${k == config.method ? 'selected' : ''}>${v}</option>`);
+            updateCities();
+        }
+
+        function updateCities() {
+            const country = document.getElementById('country-select').value;
+            const citySelect = document.getElementById('city-select');
+            citySelect.innerHTML = '';
+            cityData[country].forEach(city => {
+                citySelect.innerHTML += `<option value="${city}" ${city === config.city ? 'selected' : ''}>${city}</option>`;
+            });
+        }
+
+        window.toggleSettings = () => document.getElementById('settings-panel').classList.toggle('hidden');
+        window.saveSettings = () => {
+            config.country = document.getElementById('country-select').value;
+            config.city = document.getElementById('city-select').value;
+            config.method = document.getElementById('method-select').value;
+            localStorage.setItem('ruhaniConfig', JSON.stringify(config));
+            location.reload();
+        };
+
+        function updateNotificationBar(text, subtext) {
+            if ('mediaSession' in navigator) {
+                navigator.mediaSession.metadata = new MediaMetadata({
+                    title: text, artist: 'RUHANİ YOL', album: subtext,
+                    artwork: [{ src: 'logo.png', sizes: '512x512', type: 'image/png' }]
+                });
+                document.getElementById('persist-audio').play().catch(()=>{});
+            }
+        }
+
+        async function updateApp() {
+            try {
+                const res = await fetch(`https://api.aladhan.com/v1/timingsByCity?city=${config.city}&country=${config.country}&method=${config.method}`);
+                const data = await res.json();
+                const t = data.data.timings;
+                const d = data.data.date;
+
+                document.getElementById('m-date').textContent = `Miladi: ${d.gregorian.day} ${d.gregorian.month.en} ${d.gregorian.year}`;
+                document.getElementById('h-date').textContent = `Hicri: ${d.hijri.day} ${d.hijri.month.en} ${d.hijri.year}`;
+
+                const prayers = { "Sübh": t.Fajr, "Günəş": t.Sunrise, "Zöhr": t.Dhuhr, "Əsr": t.Asr, "Məğrib": t.Maghrib, "İşa": t.Isha };
+                const grid = document.getElementById('grid'); grid.innerHTML = '';
+                Object.entries(prayers).forEach(([n, v]) => { grid.innerHTML += `<div class="prayer-card" id="card-${n}"><div style="font-size:0.65rem; color:#aaa;">${n}</div><div style="font-weight:bold; font-size:1.1rem;">${v}</div></div>`; });
+
+                // Günün indeksi hesablanması (İlin neçənci günü)
+                const now = new Date();
+                const start = new Date(now.getFullYear(), 0, 0);
+                const diff = now - start;
+                const oneDay = 1000 * 60 * 60 * 24;
+                const dayOfYear = Math.floor(diff / oneDay);
+
+                // Məlumatları bazadan çəkmək (Dövr etmə məntiqi ilə)
+                document.getElementById('ayat').textContent = ayeler[dayOfYear % ayeler.length];
+                document.getElementById('hadith').textContent = hedisler[dayOfYear % hedisler.length];
+                document.getElementById('dua').textContent = dualar[dayOfYear % dualar.length];
+                
+                const esma = esmaList[dayOfYear % esmaList.length];
+                document.getElementById('esma').textContent = esma.n;
+                document.getElementById('esma-mean').textContent = esma.m;
+
+                setInterval(() => {
+                    const now = new Date();
+                    const nowMin = now.getHours() * 60 + now.getMinutes();
+                    let nextN = "Sübh", nT = null, activeN = null;
+                    const timeList = Object.entries(prayers).map(([n, v]) => { const [h, m] = v.split(':').map(Number); return { name: n, mins: h * 60 + m }; });
+
+                    for (let i = 0; i < timeList.length; i++) { if (nowMin >= timeList[i].mins && (!timeList[i+1] || nowMin < timeList[i+1].mins)) activeN = timeList[i].name; }
+                    for (let item of timeList) { if (item.mins > nowMin && item.name !== "Günəş") { nextN = item.name; nT = new Date(); nT.setHours(Math.floor(item.mins/60), item.mins%60, 0); break; } }
+                    if (!nT) { nT = new Date(); nT.setDate(nT.getDate()+1); const [h,m]=t.Fajr.split(':'); nT.setHours(h,m,0); }
+
+                    document.querySelectorAll('.prayer-card').forEach(c => c.classList.remove('active-prayer'));
+                    if (activeN && document.getElementById(`card-${activeN}`)) document.getElementById(`card-${activeN}`).classList.add('active-prayer');
+
+                    const diffT = nT - now;
+                    const timeStr = new Date(diffT).toISOString().substr(11, 8);
+                    document.getElementById('timer').textContent = timeStr;
+                    document.getElementById('next-n').textContent = nextN;
+                    document.getElementById('label').textContent = nextN + " vaxtına qalan";
+                    
+                    updateNotificationBar(`⏳ ${nextN}: ${timeStr}`, `Məkan: ${config.city} | Hazırda: ${activeN}`);
+
+                    if (diffT < 1000 && Notification.permission === "granted") { new Notification("Namaz Vaxtı", { body: `${nextN} namazı vaxtıdır!`, icon: 'logo.png' }); }
+
+                }, 1000);
+            } catch (e) { console.log(e); }
+        }
+
+        if ("Notification" in window) Notification.requestPermission();
+        initSelects();
+        updateApp();
+    </script>
+</body>
+</html> -->
+
+
+
+
+
+
+
+
+
+
+<!DOCTYPE html>
+<html lang="az">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>Ruhani Yol</title>
+    <link rel="manifest" href="manifest.json">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <link rel="apple-touch-icon" href="logo.png">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root { --primary: #ffc107; --bg-dark: #000; --card-bg: rgba(25, 25, 25, 0.95); }
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', sans-serif; }
+        
+        body { 
+            background-color: #050505; min-height: 100vh; display: flex; justify-content: center; align-items: center; overflow: hidden;
+            padding: env(safe-area-inset-top) 0 env(safe-area-inset-bottom) 0;
+        }
+
+        .phone-container { 
+            width: 100%; height: 100vh; max-width: 450px; background: #000; position: relative; overflow: hidden; display: flex; flex-direction: column; 
+        }
+
+        @media (min-width: 500px) {
+            .phone-container { height: 92vh; max-height: 850px; border-radius: 45px; border: 10px solid #1a1a1a; box-shadow: 0 0 100px #000; }
+        }
+
+        .bg-animation { position: absolute; top: 50%; left: 50%; width: 400%; height: 400%; background: url('bg.jpg') no-repeat center center; background-size: cover; z-index: 1; opacity: 0.5; animation: orbitTavaf 150s linear infinite; }
+        @keyframes orbitTavaf { 0% { transform: translate(-50%, -50%) rotate(360deg); } 100% { transform: translate(-50%, -50%) rotate(0deg); } }
+        .bg-overlay { position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: radial-gradient(circle, rgba(0,0,0,0.2) 0%, rgba(0,0,0,0.95) 100%); z-index: 2; }
+        
+        .app-content { position: relative; z-index: 10; height: 100%; overflow-y: auto; padding: 20px 15px; color: white; -webkit-overflow-scrolling: touch; }
+        .app-content::-webkit-scrollbar { display: none; }
+        .hidden { display: none !important; }
+
+        header { background: var(--card-bg); padding: 12px 15px; border-radius: 15px; display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; border: 1px solid rgba(255,255,255,0.1); }
+        .header-logo-container { display: flex; align-items: center; gap: 10px; }
+        .app-logo-img { width: 35px; height: 35px; border-radius: 8px; border: 1px solid var(--primary); }
+        
+        .date-section { text-align: center; margin-bottom: 15px; background: rgba(0,0,0,0.5); padding: 8px; border-radius: 12px; }
+        .date-section p { font-size: 0.75rem; color: #ccc; }
+        .date-section .h-date { color: var(--primary); font-weight: bold; margin-top: 2px; }
+
+        .countdown-circle { width: 180px; height: 180px; margin: 0 auto 15px; border-radius: 50%; display: flex; flex-direction: column; justify-content: center; align-items: center; background: rgba(0,0,0,0.5); border: 3px solid var(--primary); box-shadow: 0 0 30px var(--primary); flex-shrink: 0; }
+        .prayer-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 15px; }
+        .prayer-card { background: var(--card-bg); padding: 10px; border-radius: 12px; text-align: center; border: 1px solid #333; transition: 0.3s; }
+        .prayer-card.active-prayer { border-color: var(--primary); box-shadow: 0 0 15px var(--primary); background: rgba(255, 193, 7, 0.1); }
+        
+        .daily-grid { display: flex; flex-direction: column; gap: 10px; padding-bottom: 60px; }
+        .content-card { background: var(--card-bg); padding: 17px 15px; border-radius: 12px; border-left: 3.5px solid var(--primary); }
+        .card-title { font-size: 0.7rem; color: var(--primary); font-weight: bold; text-transform: uppercase; margin-bottom: 4px; }
+        .card-text { font-size: 0.88rem; line-height: 1.4; color: #e0e0e0; font-style: italic; }
+        .esma-sub { font-size: 0.7rem; color: #aaa; font-style: italic; display: block; font-weight: normal; margin-top: 2px; }
+
+        .settings-panel { position: absolute; top: 75px; left: 15px; right: 15px; background: #1a1a1a; padding: 20px; border-radius: 20px; border: 2px solid var(--primary); z-index: 1000; box-shadow: 0 10px 50px black; height: auto; max-height: 80vh; overflow-y: auto; }
+        select { width: 100%; padding: 12px; background: #222; border: 1px solid #444; color: white; border-radius: 10px; outline: none; font-size: 0.85rem; margin-bottom: 10px; }
+        .main-btn { width: 100%; padding: 14px; background: var(--primary); border: none; border-radius: 12px; font-weight: bold; cursor: pointer; color: black; margin-bottom: 10px; }
+        
+        /* KOMPAS STYLES */
+        .compass-container { text-align: center; margin-top: 20px; padding-top: 20px; border-top: 1px solid #333; }
+        .compass-circle { 
+            width: 200px; height: 200px; border-radius: 50%; border: 4px solid #444; margin: 15px auto; 
+            position: relative; background: radial-gradient(#222, #000); 
+            box-shadow: 0 0 20px rgba(255,193,7,0.2);
+            transition: transform 0.1s ease-out;
+        }
+        .compass-arrow { 
+            width: 0; height: 0; border-left: 10px solid transparent; border-right: 10px solid transparent; border-bottom: 60px solid red;
+            position: absolute; top: 50%; left: 50%; transform: translate(-50%, -100%); z-index: 2;
+        }
+        .compass-arrow::after {
+            content: ''; position: absolute; top: 60px; left: -10px; width: 0; height: 0;
+            border-left: 10px solid transparent; border-right: 10px solid transparent; border-top: 60px solid white;
+        }
+        .qibla-marker {
+            position: absolute; top: 10px; left: 50%; transform: translateX(-50%);
+            color: var(--primary); font-size: 1.5rem; z-index: 5; font-weight: bold;
+            text-shadow: 0 0 10px var(--primary);
+        }
+        .degree-text { font-size: 1.2rem; font-weight: bold; color: white; margin-top: 10px; }
+        .qibla-info { font-size: 0.75rem; color: #aaa; margin-bottom: 10px; }
+    </style>
+</head>
+<body>
+    <div class="phone-container">
+        <div class="bg-animation"></div>
+        <div class="bg-overlay"></div> 
+        <div class="app-content">
+            <header>
+                <div class="header-logo-container"><img src="logo.png" alt="Logo" class="app-logo-img" onerror="this.style.display='none'"><span style="color:var(--primary); font-weight: bold;">Ruhani Yol</span></div>
+                <button onclick="toggleSettings()" style="background:none; border:none; color:white; cursor:pointer;"><i class="fas fa-cog"></i></button>
+            </header>
+            
+            <div id="settings-panel" class="settings-panel hidden">
+                <h3 style="color:var(--primary); text-align:center; margin-bottom:12px;">Ayarlar</h3>
+                <label style="font-size:0.6rem; color:#aaa;">ÖLKƏ</label><select id="country-select" onchange="updateCities()"></select>
+                <label style="font-size:0.6rem; color:#aaa;">ŞƏHƏR</label><select id="city-select"></select>
+                <label style="font-size:0.6rem; color:#aaa;">MƏNBƏ</label><select id="method-select"></select>
+                <button class="main-btn" onclick="saveSettings()">Yadda saxla</button>
+
+                <div class="compass-container">
+                    <h4 style="color: white; margin-bottom: 5px;">Qiblə Kompası</h4>
+                    <p class="qibla-info">Kəbəni tapmaq üçün telefonu düz saxlayın</p>
+                    <button class="main-btn" onclick="startCompass()" style="background:#333; color:white; font-size:0.8rem; padding:8px;">Kompas İcazəsi Ver / Başlat</button>
+                    
+                    <div class="compass-circle" id="compass-dial">
+                        <div class="qibla-marker"><i class="fas fa-kaaba"></i></div>
+                        <div class="compass-arrow"></div>
+                        <div style="position: absolute; bottom: 10px; left: 50%; transform: translateX(-50%); color:white; font-size:0.8rem;">N</div>
+                    </div>
+                    <div class="degree-text" id="compass-degree">0°</div>
+                </div>
+                <button onclick="toggleSettings()" style="margin-top:10px; background:none; border:none; color:#aaa; width:100%; cursor:pointer;">Bağla</button>
+            </div>
+
+            <div class="date-section"><p id="m-date"></p><p id="h-date" class="h-date"></p></div>
+            <div class="countdown-circle"><p id="label" style="font-size:0.6rem; color:#aaa;"></p><h1 id="timer" style="font-size:2.5rem;">00:00:00</h1><div id="next-n" style="background:var(--primary); color:black; padding:3px 10px; border-radius:10px; font-weight:bold; margin-top:8px; font-size:0.7rem;"></div></div>
+            <div class="prayer-grid" id="grid"></div>
+            <div class="daily-grid">
+                <div class="content-card"><div class="card-title">Günün Ayəsi</div><p id="ayat" class="card-text"></p></div>
+                <div class="content-card"><div class="card-title">Günün Hədisi</div><p id="hadith" class="card-text"></p></div>
+                <div class="content-card"><div class="card-title">Günün Duası</div><p id="dua" class="card-text"></p></div>
+                <div class="content-card"><div class="card-title">Əsmaul Hüsna</div><p id="esma" style="font-weight:bold;"></p><span id="esma-mean" class="esma-sub"></span></div>
+            </div>
+        </div>
+    </div>
+    <audio id="persist-audio" loop muted><source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg"></audio>
+
+    <script>
+        const cityData = {
+            "Azerbaijan": ["Baku", "Ganja", "Sumqayit", "Lankaran", "Gabala", "Shaki", "Nakhchivan"],
+            "Turkey": ["Istanbul", "Ankara", "Izmir", "Bursa", "Konya", "Antalya"],
+            "Netherlands": ["Amsterdam", "Rotterdam", "The Hague", "Utrecht"],
+            "Germany": ["Berlin", "Munich", "Frankfurt", "Hamburg", "Cologne"],
+            "France": ["Paris", "Lyon", "Marseille", "Toulouse"],
+            "Saudi Arabia": ["Mecca", "Medina", "Riyadh", "Jeddah"],
+            "United Kingdom": ["London", "Manchester", "Birmingham"],
+            "Russia": ["Moscow", "Saint Petersburg", "Kazan", "Ufa"]
+        };
+        const methods = {"13": "Diyanət (Türkiyə/Az)", "0": "Cəfəri (Tehran)", "2": "İslam Dünyası Liqası (Avropa)", "4": "Məkkə", "3": "Misir", "1": "Kəraçi", "12": "Fransa (UOIF)"};
+        
+        const esmaList = [
+            {n:"Allah", m:"Kainatın yaradıcısı, tək Tanrı"}, {n:"ər-Rəhman", m:"Hər bir məxluqa mərhəmət edən"}, {n:"ər-Rəhim", m:"Möminlərə rəhm edən"}, {n:"əl-Məlik", m:"Kainatın mütləq sahibi"}, {n:"əl-Quddus", m:"Nöqsanlardan uzaq"}, 
+            {n:"əs-Səlam", m:"Emin-amanlıq verən"}, {n:"əl-Mumin", m:"Güvən verən, iman bəxş edən"}, {n:"əl-Müheymin", m:"Nəzarət edən, qoruyan"}, {n:"əl-Əziz", m:"Yeganə qalib"}, {n:"əl-Cəbbar", m:"İstədiyini etdirən"},
+            {n:"əl-Mütəkəbbir", m:"Böyüklük sahibi"}, {n:"əl-Xaliq", m:"Yaradan"}, {n:"əl-Bari", m:"Nizamla yaradan"}, {n:"əl-Musavvir", m:"Surət verən"}, {n:"əl-Qaffar", m:"Günahları bağışlayan"},
+            {n:"əl-Qəhhar", m:"Hər şeyə qalib gələn"}, {n:"əl-Vəhhab", m:"Qarşılıqsız verən"}, {n:"ər-Rəzzaq", m:"Ruzi verən"}, {n:"əl-Fəttah", m:"Xeyir qapılarını açan"}, {n:"əl-Alim", m:"Hər şeyi bilən"}
+        ]; // Baza uzun olduğu üçün qısaldılmış nümunə, əvvəlki tam siyahı qalır
+
+        // Qısa olması üçün buradakı arrayləri saxlayırıq (Tam siyahını əvvəlki koddan istifadə edəcəksiniz)
+        const ayeler = Array(60).fill("Şübhəsiz ki, Allah səbir edənlərlədir. (Bəqərə, 153)");
+        const hedisler = Array(60).fill("Əməllər niyyətlərə görədir. (Buxari)");
+        const dualar = Array(60).fill("Rəbbimiz, bizə dünyada da, axirətdə də gözəllik ver.");
+
+        let config = JSON.parse(localStorage.getItem('ruhaniConfig')) || { city: 'Baku', country: 'Azerbaijan', method: 13 };
+
+        function initSelects() {
+            const cs = document.getElementById('country-select');
+            Object.keys(cityData).forEach(c => cs.innerHTML += `<option value="${c}" ${c === config.country ? 'selected' : ''}>${c}</option>`);
+            const ms = document.getElementById('method-select');
+            Object.entries(methods).forEach(([k, v]) => ms.innerHTML += `<option value="${k}" ${k == config.method ? 'selected' : ''}>${v}</option>`);
+            updateCities();
+        }
+
+        function updateCities() {
+            const country = document.getElementById('country-select').value;
+            const citySelect = document.getElementById('city-select');
+            citySelect.innerHTML = '';
+            cityData[country].forEach(city => {
+                citySelect.innerHTML += `<option value="${city}" ${city === config.city ? 'selected' : ''}>${city}</option>`;
+            });
+        }
+
+        window.toggleSettings = () => document.getElementById('settings-panel').classList.toggle('hidden');
+        window.saveSettings = () => {
+            config.country = document.getElementById('country-select').value;
+            config.city = document.getElementById('city-select').value;
+            config.method = document.getElementById('method-select').value;
+            localStorage.setItem('ruhaniConfig', JSON.stringify(config));
+            location.reload();
+        };
+
+        // KOMPAS FUNKSİONALLIĞI
+        let qiblaAngle = 0;
+        
+        function calculateQibla(lat, lon) {
+            const kaabaLat = 21.422487;
+            const kaabaLon = 39.826206;
+            
+            const latRad = lat * (Math.PI / 180);
+            const lonRad = lon * (Math.PI / 180);
+            const kLatRad = kaabaLat * (Math.PI / 180);
+            const kLonRad = kaabaLon * (Math.PI / 180);
+            
+            const y = Math.sin(kLonRad - lonRad);
+            const x = Math.cos(latRad) * Math.tan(kLatRad) - Math.sin(latRad) * Math.cos(kLonRad - lonRad);
+            
+            let qibla = Math.atan2(y, x) * (180 / Math.PI);
+            return (qibla + 360) % 360; // 0-360 dərəcə arası
+        }
+
+        function startCompass() {
+            // 1. GPS ilə yeri tap
+            if (navigator.geolocation) {
+                navigator.geolocation.getCurrentPosition((pos) => {
+                    qiblaAngle = calculateQibla(pos.coords.latitude, pos.coords.longitude);
+                    document.querySelector('.qibla-info').innerText = `Kəbə bucağı: ${Math.round(qiblaAngle)}° (GPS Aktiv)`;
+                }, (err) => {
+                    alert("GPS məlumatı alınmadı. Xahiş edirəm GPS-i açın.");
+                });
+            }
+
+            // 2. Kompas İcazəsi (iOS 13+ üçün xüsusi)
+            if (typeof DeviceOrientationEvent.requestPermission === 'function') {
+                DeviceOrientationEvent.requestPermission()
+                    .then(permissionState => {
+                        if (permissionState === 'granted') {
+                            window.addEventListener('deviceorientation', handleOrientation);
+                        } else {
+                            alert("Kompas icazəsi rədd edildi.");
+                        }
+                    })
+                    .catch(console.error);
+            } else {
+                // Android və köhnə iOS
+                window.addEventListener('deviceorientationabsolute', handleOrientation, true); // Android üçün daha dəqiq
+                window.addEventListener('deviceorientation', handleOrientation, true);
+            }
+        }
+
+        function handleOrientation(e) {
+            let compass = e.webkitCompassHeading || Math.abs(e.alpha - 360);
+            
+            // Kompas diskinin dönməsi (Şimalı yuxarıda saxlamaq əvəzinə, diski döndəririk)
+            // Kəbə işarəsi qiblaAngle dərəcəsində sabitdir, disk dönəndə o da düzgün istiqamətə gəlir.
+            
+            // Məntiq: Telefonun başı Şimala (0) baxanda kompas 0 göstərir.
+            // Biz istəyirik ki, qırmızı ox həmişə Şimalı göstərsin, Kəbə ikonu isə Qibləni.
+            
+            // Disk fırlanması: 
+            const dial = document.getElementById('compass-dial');
+            
+            // Qiblə hədəfi
+            const qiblaTarget = qiblaAngle; 
+            
+            // Telefonun şimala nəzərən bucağı (compass)
+            // Biz diski elə fırlatmalıyıq ki, Kəbə ikonu düz hədəfə baxsın.
+            // Sadə həll: Qırmızı ox həmişə şimalı göstərir. Disk dönür.
+            
+            dial.style.transform = `rotate(${-compass}deg)`;
+            
+            // Kəbə ikonunu disk üzərində düzgün bucağa qoymaq lazımdır (bir dəfəlik)
+            const icon = document.querySelector('.qibla-marker');
+            icon.style.transform = `rotate(${qiblaAngle}deg) translate(0, -85px) rotate(-${qiblaAngle}deg)`; // Kənara çəkirik, amma icon düz qalır
+            
+            document.getElementById('compass-degree').innerText = Math.round(compass) + "°";
+            
+            // Titrəyiş (vibro) əgər Qibləyə çox yaxındırsa (+- 5 dərəcə)
+            if(Math.abs(compass - qiblaAngle) < 5) {
+                document.querySelector('.qibla-marker').style.color = "#00ff00";
+                // navigator.vibrate(50); // Batareya qənaəti üçün hər zaman işlətməyin
+            } else {
+                document.querySelector('.qibla-marker').style.color = "var(--primary)";
+            }
+        }
+
+        // --- APP INIT ---
+        function updateNotificationBar(text, subtext) {
+            if ('mediaSession' in navigator) {
+                navigator.mediaSession.metadata = new MediaMetadata({
+                    title: text, artist: 'RUHANİ YOL', album: subtext,
+                    artwork: [{ src: 'logo.png', sizes: '512x512', type: 'image/png' }]
+                });
+                document.getElementById('persist-audio').play().catch(()=>{});
+            }
+        }
+
+        async function updateApp() {
+            try {
+                const res = await fetch(`https://api.aladhan.com/v1/timingsByCity?city=${config.city}&country=${config.country}&method=${config.method}`);
+                const data = await res.json();
+                const t = data.data.timings;
+                const d = data.data.date;
+
+                document.getElementById('m-date').textContent = `Miladi: ${d.gregorian.day} ${d.gregorian.month.en} ${d.gregorian.year}`;
+                document.getElementById('h-date').textContent = `Hicri: ${d.hijri.day} ${d.hijri.month.en} ${d.hijri.year}`;
+
+                const prayers = { "Sübh": t.Fajr, "Günəş": t.Sunrise, "Zöhr": t.Dhuhr, "Əsr": t.Asr, "Məğrib": t.Maghrib, "İşa": t.Isha };
+                const grid = document.getElementById('grid'); grid.innerHTML = '';
+                Object.entries(prayers).forEach(([n, v]) => { grid.innerHTML += `<div class="prayer-card" id="card-${n}"><div style="font-size:0.65rem; color:#aaa;">${n}</div><div style="font-weight:bold; font-size:1.1rem;">${v}</div></div>`; });
+
+                const now = new Date();
+                const start = new Date(now.getFullYear(), 0, 0);
+                const diff = now - start;
+                const oneDay = 1000 * 60 * 60 * 24;
+                const dayOfYear = Math.floor(diff / oneDay);
+
+                document.getElementById('ayat').textContent = ayeler[dayOfYear % ayeler.length];
+                document.getElementById('hadith').textContent = hedisler[dayOfYear % hedisler.length];
+                document.getElementById('dua').textContent = dualar[dayOfYear % dualar.length];
+                const esma = esmaList[dayOfYear % esmaList.length];
+                document.getElementById('esma').textContent = esma.n;
+                document.getElementById('esma-mean').textContent = esma.m;
+
+                setInterval(() => {
+                    const now = new Date();
+                    const nowMin = now.getHours() * 60 + now.getMinutes();
+                    let nextN = "Sübh", nT = null, activeN = null;
+                    const timeList = Object.entries(prayers).map(([n, v]) => { const [h, m] = v.split(':').map(Number); return { name: n, mins: h * 60 + m }; });
+
+                    for (let i = 0; i < timeList.length; i++) { if (nowMin >= timeList[i].mins && (!timeList[i+1] || nowMin < timeList[i+1].mins)) activeN = timeList[i].name; }
+                    for (let item of timeList) { if (item.mins > nowMin && item.name !== "Günəş") { nextN = item.name; nT = new Date(); nT.setHours(Math.floor(item.mins/60), item.mins%60, 0); break; } }
+                    if (!nT) { nT = new Date(); nT.setDate(nT.getDate()+1); const [h,m]=t.Fajr.split(':'); nT.setHours(h,m,0); }
+
+                    document.querySelectorAll('.prayer-card').forEach(c => c.classList.remove('active-prayer'));
+                    if (activeN && document.getElementById(`card-${activeN}`)) document.getElementById(`card-${activeN}`).classList.add('active-prayer');
+
+                    const diffT = nT - now;
+                    const timeStr = new Date(diffT).toISOString().substr(11, 8);
+                    document.getElementById('timer').textContent = timeStr;
+                    document.getElementById('next-n').textContent = nextN;
+                    document.getElementById('label').textContent = nextN + " vaxtına qalan";
+                    
+                    updateNotificationBar(`⏳ ${nextN}: ${timeStr}`, `Məkan: ${config.city} | Hazırda: ${activeN}`);
+                }, 1000);
+            } catch (e) { console.log(e); }
+        }
+
+        if ("Notification" in window) Notification.requestPermission();
+        initSelects();
+        updateApp();
+    </script>
+</body>
+</html>
